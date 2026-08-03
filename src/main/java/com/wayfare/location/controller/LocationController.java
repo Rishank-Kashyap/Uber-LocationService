@@ -1,9 +1,9 @@
-package com.example.UberLocationService.controller;
+package com.wayfare.location.controller;
 
-import com.example.UberLocationService.dto.DriverLocation;
-import com.example.UberLocationService.dto.NearByDriverRequest;
-import com.example.UberLocationService.dto.SaveDriverLocationRequest;
-import com.example.UberLocationService.service.LocationService;
+import com.wayfare.location.dto.DriverLocationResponse;
+import com.wayfare.location.dto.NearbyDriverRequest;
+import com.wayfare.location.dto.SaveDriverLocationRequest;
+import com.wayfare.location.service.LocationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,9 +33,9 @@ public class LocationController {
     }
 
     @PostMapping("/nearby/drivers")
-    public ResponseEntity<List<DriverLocation>> getNearbyDriverLocations(@RequestBody NearByDriverRequest nearByDriverRequest) {
+    public ResponseEntity<List<DriverLocationResponse>> getNearbyDriverLocations(@RequestBody NearbyDriverRequest nearbyDriverRequest) {
         try{
-            List<DriverLocation> drivers = locationService.getNearbyDrivers(nearByDriverRequest.getLatitude(), nearByDriverRequest.getLongitude());
+            List<DriverLocationResponse> drivers = locationService.getNearbyDrivers(nearbyDriverRequest.getLatitude(), nearbyDriverRequest.getLongitude());
             return new ResponseEntity<>(drivers, HttpStatus.OK);
         }
         catch (Exception e) {

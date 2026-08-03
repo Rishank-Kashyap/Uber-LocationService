@@ -1,4 +1,4 @@
-package com.example.UberLocationService.dto;
+package com.wayfare.location.dto;
 
 import lombok.*;
 
@@ -7,7 +7,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class SaveDriverLocationRequest {
+public class DriverLocationResponse {
     String driverId;
     Double latitude;
     Double longitude;

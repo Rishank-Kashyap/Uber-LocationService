@@ -1,6 +1,6 @@
-package com.example.UberLocationService.service;
+package com.wayfare.location.service;
 
-import com.example.UberLocationService.dto.DriverLocation;
+import com.wayfare.location.dto.DriverLocationResponse;
 import org.springframework.data.geo.*;
 import org.springframework.data.redis.connection.RedisGeoCommands;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -35,7 +35,7 @@ public class RedisLocationServiceImpl implements LocationService{
     }
 
     @Override
-    public List<DriverLocation> getNearbyDrivers(Double latitude, Double longitude) {
+    public List<DriverLocationResponse> getNearbyDrivers(Double latitude, Double longitude) {
 
         GeoResults<RedisGeoCommands.GeoLocation<String>> results = stringRedisTemplate.opsForGeo().search(
                 DRIVER_GEO_KEY,
@@ -47,10 +47,10 @@ public class RedisLocationServiceImpl implements LocationService{
                         .limit(MAX_RESULTS)
         );
 
-        List<DriverLocation> driverLocations = new ArrayList<>();
+        List<DriverLocationResponse> driverLocations = new ArrayList<>();
         for (GeoResult<RedisGeoCommands.GeoLocation<String>> result : results) {
             Point p = result.getContent().getPoint();
-            driverLocations.add(DriverLocation.builder()
+            driverLocations.add(DriverLocationResponse.builder()
                     .driverId(result.getContent().getName())
                     .latitude(p.getY())
                     .longitude(p.getX())
